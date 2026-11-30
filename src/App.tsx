@@ -7,6 +7,7 @@ import { ProtoProvider } from "@/proto/store"
 import { Prototype } from "@/proto/Prototype"
 import { Walkthrough } from "@/walkthrough/Walkthrough"
 import { Handoff } from "@/walkthrough/Handoff"
+import { Credit, CREDIT_HEIGHT, AUTHOR } from "@/Credit"
 
 type View = "walkthrough" | "prototype" | "handoff"
 
@@ -35,7 +36,7 @@ export default function App() {
                 </div>
                 <div className="leading-tight">
                   <div className="text-sm font-semibold">Medication workflow</div>
-                  <div className="text-[11px] text-muted-foreground">Design assessment & proposal</div>
+                  <div className="text-[11px] text-muted-foreground">Design assessment & proposal · {AUTHOR}</div>
                 </div>
               </div>
               <Tabs value={view} onValueChange={(v) => go(v as View)} className="order-3 w-full sm:order-none sm:w-auto">
@@ -49,7 +50,7 @@ export default function App() {
             </div>
           </header>
 
-          <main className="mx-auto max-w-[1400px] px-4 py-8 sm:px-6">
+          <main className="mx-auto max-w-[1400px] px-4 pt-8 sm:px-6" style={{ paddingBottom: CREDIT_HEIGHT + 32 }}>
             <AnimatePresence mode="wait">
               <motion.div
                 key={view}
@@ -72,7 +73,8 @@ export default function App() {
             </AnimatePresence>
           </main>
         </div>
-        <Toaster position="bottom-left" theme="light" />
+        <Toaster position="bottom-left" theme="light" offset={{ bottom: CREDIT_HEIGHT + 16 }} mobileOffset={{ bottom: CREDIT_HEIGHT + 12 }} />
+        <Credit />
       </ProtoProvider>
     </TooltipProvider>
   )

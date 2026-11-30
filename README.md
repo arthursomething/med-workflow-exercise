@@ -1,5 +1,7 @@
 # Medication workflow — design assessment & proposal
 
+Designed and built by **Arturo Cuevas**. © 2026 Arturo Cuevas. All rights reserved. See [LICENSE](LICENSE): no reuse, copying or derivative works without written permission.
+
 A Senior Product Designer take-home: an assessment of an early medication workflow concept, three prioritized changes, and a reworked **restart medication** flow, prototyped with [shadcn/ui](https://ui.shadcn.com) and annotated for UX, components and motion.
 
 **Live:** https://arthursomething.github.io/med-workflow-exercise/

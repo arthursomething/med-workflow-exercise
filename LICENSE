@@ -1,0 +1,16 @@
+Copyright (c) 2026 Arturo Cuevas. All rights reserved.
+
+This repository and the website built from it (the design assessment,
+written content, interaction design, annotations, specifications and
+source code) are the work of Arturo Cuevas.
+
+No license is granted to copy, modify, distribute, publish, sublicense
+or create derivative works from any part of this repository, in whole
+or in part, without prior written permission from the author.
+
+Viewing the repository and the live site for the purpose of evaluating
+the author's work is permitted.
+
+Third-party open-source components (for example shadcn/ui, Radix UI,
+Tailwind CSS, Motion, lucide-react and the Geist fonts) remain under
+their own licenses.
