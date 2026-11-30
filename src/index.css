@@ -3,7 +3,7 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:is(.never-dark *));
 
 @theme inline {
     --font-heading: var(--font-sans);
@@ -83,39 +83,6 @@
     --sidebar-ring: oklch(0.708 0 0);
 }
 
-.dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
-}
 
 @layer base {
   * {
@@ -128,6 +95,7 @@
     cursor: pointer;
     }
   html {
+    color-scheme: light;
     @apply font-sans;
     }
 }
@@ -156,21 +124,6 @@
   --dur-fast: 120ms;
   --dur-base: 200ms;
   --dur-slow: 320ms;
-}
-.dark {
-  --brand: oklch(0.74 0.11 195);
-  --brand-soft: oklch(0.3 0.04 195);
-  --caution: oklch(0.8 0.14 75);
-  --caution-soft: oklch(0.3 0.05 75);
-  --critical: oklch(0.7 0.18 25);
-  --critical-soft: oklch(0.3 0.06 25);
-  --ok: oklch(0.75 0.13 155);
-  --ok-soft: oklch(0.28 0.04 155);
-  --note-ux: oklch(0.72 0.14 265);
-  --note-component: oklch(0.75 0.11 195);
-  --note-motion: oklch(0.75 0.15 330);
-  --note-clinical: oklch(0.8 0.13 70);
-  --note-a11y: oklch(0.75 0.12 150);
 }
 @theme inline {
   --font-mono: 'Geist Mono Variable', ui-monospace, monospace;

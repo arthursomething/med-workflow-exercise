@@ -1,44 +1,20 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Button } from "@/components/ui/button"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { Toaster } from "@/components/ui/sonner"
 import { ProtoProvider } from "@/proto/store"
 import { Prototype } from "@/proto/Prototype"
 import { Walkthrough } from "@/walkthrough/Walkthrough"
-import { Specs } from "@/walkthrough/Specs"
-import { Moon, Sun } from "lucide-react"
+import { Handoff } from "@/walkthrough/Handoff"
 
-type View = "walkthrough" | "prototype" | "specs"
+type View = "walkthrough" | "prototype" | "handoff"
 
-function getInitialDark() {
-  const host = document.documentElement.dataset.theme
-  if (host === "dark" || host === "light") return host === "dark"
-  try {
-    const s = localStorage.getItem("theme")
-    if (s) return s === "dark"
-  } catch {
-    /* storage unavailable */
-  }
-  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false
-}
+// This project is light-only by design: no dark class, no system detection, no toggle.
 
 export default function App() {
   const [view, setView] = useState<View>("walkthrough")
   const [tourSignal, setTourSignal] = useState(0)
-  const [dark, setDark] = useState(getInitialDark)
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", dark)
-    document.documentElement.dataset.theme = dark ? "dark" : "light"
-    try {
-      localStorage.setItem("theme", dark ? "dark" : "light")
-    } catch {
-      /* ignore */
-    }
-  }, [dark])
-
   const go = (v: View) => {
     setView(v)
     window.scrollTo({ top: 0 })
@@ -66,12 +42,10 @@ export default function App() {
                 <TabsList className="w-full sm:w-auto">
                   <TabsTrigger value="walkthrough">Walkthrough</TabsTrigger>
                   <TabsTrigger value="prototype">Prototype</TabsTrigger>
-                  <TabsTrigger value="specs">Motion & system</TabsTrigger>
+                  <TabsTrigger value="handoff">Handoff</TabsTrigger>
                 </TabsList>
               </Tabs>
-              <Button size="icon-sm" variant="ghost" aria-label="Toggle dark mode" onClick={() => setDark((d) => !d)}>
-                {dark ? <Sun /> : <Moon />}
-              </Button>
+              <div className="hidden w-8 sm:block" aria-hidden />
             </div>
           </header>
 
@@ -93,12 +67,12 @@ export default function App() {
                   />
                 )}
                 {view === "prototype" && <Prototype tourSignal={tourSignal} />}
-                {view === "specs" && <Specs />}
+                {view === "handoff" && <Handoff />}
               </motion.div>
             </AnimatePresence>
           </main>
         </div>
-        <Toaster position="bottom-left" theme={dark ? "dark" : "light"} />
+        <Toaster position="bottom-left" theme="light" />
       </ProtoProvider>
     </TooltipProvider>
   )

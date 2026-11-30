@@ -10,7 +10,7 @@ A Senior Product Designer take-home: an assessment of an early medication workfl
 | --- | --- |
 | **Walkthrough** | The four parts of the exercise: understand the workflow, prioritize changes, improve one flow, look ahead (questions, test plan, 30/60/90). |
 | **Prototype** | An interactive patient chart. The Sertraline restart is fully wired: context → regimen (with "was 50 mg" diffs) → tiered safety checks with structured acknowledgement → plain-language read-back → sign with an 8-second undo. 18 numbered annotation pins (UX, component, motion, clinical question, accessibility) and a guided tour that steps through them. |
-| **Motion & system** | Motion principles, motion tokens with live demos, the composer-open choreography, the non-verbal language (severity = shape + color + word), and a component inventory. |
+| **Handoff** | Design specification for engineering: color, type, spacing, radius, elevation and motion tokens; 13 component specs with live previews, props/values, anatomy, states, behavior and accessibility; edge cases; data needs and open integration questions. |
 
 Keyboard: `⌘K` medication search · `⌘↵` advance / sign · `Esc` close · `← →` during the tour.
 
